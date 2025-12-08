@@ -37,8 +37,6 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
     return btoa(bin);
   }
-
-  // Error sink persists across replaceWith since it's on window, not the DOM.
   window.addEventListener('error', function(e) {
     // Failed resource loads (CSP-blocked links, scripts, images) fire plain
     // events at the element — warn only; real JS errors carry message/error.
