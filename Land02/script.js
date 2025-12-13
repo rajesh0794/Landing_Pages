@@ -1,13 +1,6 @@
-/* ==========================================================================
-   PULSE — Premium Landing Page Script
-   ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-
-  /* ---------------------------------------------------------------------
-     1. LOADING SCREEN
-  --------------------------------------------------------------------- */
-  const loader = document.getElementById('loader');
+ const loader = document.getElementById('loader');
   const loaderFill = document.getElementById('loaderFill');
   requestAnimationFrame(() => { loaderFill.style.width = '100%'; });
   window.addEventListener('load', () => {
@@ -17,13 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
       revealOnLoad();
     }, 700);
   });
-  // Fallback in case 'load' already fired
   setTimeout(() => loader.classList.add('hidden'), 2500);
-
-  /* ---------------------------------------------------------------------
-     2. CUSTOM CURSOR
-  --------------------------------------------------------------------- */
-  const cursorDot = document.getElementById('cursorDot');
+const cursorDot = document.getElementById('cursorDot');
   const cursorRing = document.getElementById('cursorRing');
   let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
 
@@ -46,11 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
     el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
   });
-
-  /* ---------------------------------------------------------------------
-     3. SCROLL PROGRESS BAR
-  --------------------------------------------------------------------- */
-  const scrollProgress = document.getElementById('scrollProgress');
+const scrollProgress = document.getElementById('scrollProgress');
   function updateScrollProgress() {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
