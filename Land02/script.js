@@ -68,11 +68,9 @@ const scrollProgress = document.getElementById('scrollProgress');
   }
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
-
   backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
-
   hamburger.addEventListener('click', () => {
     hamburger.classList.toggle('active');
     mobileMenu.classList.toggle('active');
@@ -85,8 +83,6 @@ const scrollProgress = document.getElementById('scrollProgress');
   });
   const themeToggle = document.getElementById('themeToggle');
   let currentTheme = 'light';
-
-  // Respect OS preference on first load
   if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     currentTheme = 'dark';
     document.documentElement.setAttribute('data-theme', 'dark');
@@ -100,10 +96,6 @@ const scrollProgress = document.getElementById('scrollProgress');
       document.documentElement.removeAttribute('data-theme');
     }
   });
-
-  /* ---------------------------------------------------------------------
-     7. SMOOTH SCROLL FOR ANCHOR LINKS
-  --------------------------------------------------------------------- */
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
@@ -117,10 +109,6 @@ const scrollProgress = document.getElementById('scrollProgress');
       }
     });
   });
-
-  /* ---------------------------------------------------------------------
-     8. SCROLL REVEAL (IntersectionObserver)
-  --------------------------------------------------------------------- */
   const revealEls = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -133,13 +121,8 @@ const scrollProgress = document.getElementById('scrollProgress');
   revealEls.forEach(el => revealObserver.observe(el));
 
   function revealOnLoad() {
-    // Reveal hero items immediately since loader covers them initially
     document.querySelectorAll('.hero .reveal-up').forEach(el => el.classList.add('in-view'));
   }
-
-  /* ---------------------------------------------------------------------
-     9. COUNTER ANIMATION
-  --------------------------------------------------------------------- */
   const counters = document.querySelectorAll('.stat-num');
   const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
