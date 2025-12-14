@@ -41,10 +41,6 @@ const scrollProgress = document.getElementById('scrollProgress');
     const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
     scrollProgress.style.width = pct + '%';
   }
-
-  /* ---------------------------------------------------------------------
-     4. NAVBAR SCROLL STATE + ACTIVE LINK
-  --------------------------------------------------------------------- */
   const navbar = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('main section[id], .hero[id]');
@@ -74,10 +70,6 @@ const scrollProgress = document.getElementById('scrollProgress');
   handleScroll();
 
   backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  /* ---------------------------------------------------------------------
-     5. MOBILE MENU
-  --------------------------------------------------------------------- */
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
 
@@ -91,10 +83,6 @@ const scrollProgress = document.getElementById('scrollProgress');
       mobileMenu.classList.remove('active');
     });
   });
-
-  /* ---------------------------------------------------------------------
-     6. DARK MODE TOGGLE + PERSISTENCE (in-memory, since no localStorage)
-  --------------------------------------------------------------------- */
   const themeToggle = document.getElementById('themeToggle');
   let currentTheme = 'light';
 
