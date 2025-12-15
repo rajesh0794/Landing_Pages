@@ -150,10 +150,6 @@ const scrollProgress = document.getElementById('scrollProgress');
     }
     requestAnimationFrame(tick);
   }
-
-  /* ---------------------------------------------------------------------
-     10. PROGRESS RING (Why Choose Us)
-  --------------------------------------------------------------------- */
   const ringFill = document.querySelector('.progress-ring-fill');
   if (ringFill) {
     const ringObserver = new IntersectionObserver((entries) => {
@@ -166,10 +162,6 @@ const scrollProgress = document.getElementById('scrollProgress');
     }, { threshold: 0.5 });
     ringObserver.observe(ringFill);
   }
-
-  /* ---------------------------------------------------------------------
-     11. TESTIMONIAL SLIDER (auto + dots)
-  --------------------------------------------------------------------- */
   const track = document.getElementById('testimonialTrack');
   const dotsWrap = document.getElementById('testimonialDots');
   const slides = track ? track.children.length : 0;
@@ -197,10 +189,6 @@ const scrollProgress = document.getElementById('scrollProgress');
     sliderTimer = setInterval(() => goToSlide(activeSlide + 1), 5000);
   }
   if (track) startSliderAuto();
-
-  /* ---------------------------------------------------------------------
-     12. FAQ ACCORDION
-  --------------------------------------------------------------------- */
   document.querySelectorAll('.accordion-header').forEach(header => {
     header.addEventListener('click', () => {
       const item = header.parentElement;
