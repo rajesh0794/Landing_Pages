@@ -197,10 +197,6 @@ const scrollProgress = document.getElementById('scrollProgress');
       if (!wasActive) item.classList.add('active');
     });
   });
-
-  /* ---------------------------------------------------------------------
-     13. MAGNETIC BUTTONS
-  --------------------------------------------------------------------- */
   document.querySelectorAll('.magnetic').forEach(btn => {
     btn.addEventListener('mousemove', (e) => {
       const rect = btn.getBoundingClientRect();
@@ -210,24 +206,16 @@ const scrollProgress = document.getElementById('scrollProgress');
     });
     btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
   });
-
-  /* ---------------------------------------------------------------------
-     14. BUTTON RIPPLE EFFECT
-  --------------------------------------------------------------------- */
   document.querySelectorAll('.ripple').forEach(btn => {
     btn.addEventListener('click', (e) => {
       const rect = btn.getBoundingClientRect();
       btn.style.setProperty('--rx', (e.clientX - rect.left) + 'px');
       btn.style.setProperty('--ry', (e.clientY - rect.top) + 'px');
       btn.classList.remove('rippling');
-      void btn.offsetWidth; // reflow to restart animation
+      void btn.offsetWidth;
       btn.classList.add('rippling');
     });
   });
-
-  /* ---------------------------------------------------------------------
-     15. MOUSE PARALLAX ON HERO GLOWS
-  --------------------------------------------------------------------- */
   const hero = document.querySelector('.hero');
   const glow1 = document.querySelector('.hero-glow-1');
   const glow2 = document.querySelector('.hero-glow-2');
@@ -239,10 +227,6 @@ const scrollProgress = document.getElementById('scrollProgress');
       if (glow2) glow2.style.transform = `translate(${-x}px, ${-y}px)`;
     });
   }
-
-  /* ---------------------------------------------------------------------
-     16. FLOATING PARTICLES (canvas)
-  --------------------------------------------------------------------- */
   const canvas = document.getElementById('particles');
   if (canvas) {
     const ctx = canvas.getContext('2d');
@@ -291,10 +275,6 @@ const scrollProgress = document.getElementById('scrollProgress');
       window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
     }
   }
-
-  /* ---------------------------------------------------------------------
-     17. CONTACT FORM (front-end only, no backend)
-  --------------------------------------------------------------------- */
   const contactForm = document.getElementById('contactForm');
   const formSuccess = document.getElementById('formSuccess');
   if (contactForm) {
@@ -305,10 +285,6 @@ const scrollProgress = document.getElementById('scrollProgress');
       setTimeout(() => formSuccess.classList.remove('show'), 5000);
     });
   }
-
-  /* ---------------------------------------------------------------------
-     18. NEWSLETTER FORM
-  --------------------------------------------------------------------- */
   const newsletterForm = document.getElementById('newsletterForm');
   if (newsletterForm) {
     newsletterForm.addEventListener('submit', (e) => {
