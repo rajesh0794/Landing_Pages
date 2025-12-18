@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
 const cursorDot = document.getElementById('cursorDot');
   const cursorRing = document.getElementById('cursorRing');
   let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-
   window.addEventListener('mousemove', (e) => {
     mouseX = e.clientX; mouseY = e.clientY;
     cursorDot.style.left = mouseX + 'px';
@@ -45,7 +44,6 @@ const scrollProgress = document.getElementById('scrollProgress');
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('main section[id], .hero[id]');
   const backToTop = document.getElementById('backToTop');
-
   function handleScroll() {
     updateScrollProgress();
 
@@ -87,7 +85,6 @@ const scrollProgress = document.getElementById('scrollProgress');
     currentTheme = 'dark';
     document.documentElement.setAttribute('data-theme', 'dark');
   }
-
   themeToggle.addEventListener('click', () => {
     currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
     if (currentTheme === 'dark') {
@@ -119,7 +116,6 @@ const scrollProgress = document.getElementById('scrollProgress');
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
   revealEls.forEach(el => revealObserver.observe(el));
-
   function revealOnLoad() {
     document.querySelectorAll('.hero .reveal-up').forEach(el => el.classList.add('in-view'));
   }
@@ -133,13 +129,11 @@ const scrollProgress = document.getElementById('scrollProgress');
     });
   }, { threshold: 0.5 });
   counters.forEach(c => counterObserver.observe(c));
-
   function animateCounter(el) {
     const target = parseInt(el.getAttribute('data-count'), 10);
     const suffix = el.getAttribute('data-suffix') || '';
     const duration = 1600;
     const start = performance.now();
-
     function tick(now) {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
@@ -167,7 +161,6 @@ const scrollProgress = document.getElementById('scrollProgress');
   const slides = track ? track.children.length : 0;
   let activeSlide = 0;
   let sliderTimer;
-
   if (track) {
     for (let i = 0; i < slides; i++) {
       const dot = document.createElement('button');
@@ -177,13 +170,11 @@ const scrollProgress = document.getElementById('scrollProgress');
       dotsWrap.appendChild(dot);
     }
   }
-
   function goToSlide(index) {
     activeSlide = (index + slides) % slides;
     track.style.transform = `translateX(-${activeSlide * 100}%)`;
     document.querySelectorAll('.t-dot').forEach((d, i) => d.classList.toggle('active', i === activeSlide));
   }
-
   function startSliderAuto() {
     clearInterval(sliderTimer);
     sliderTimer = setInterval(() => goToSlide(activeSlide + 1), 5000);
@@ -237,7 +228,6 @@ const scrollProgress = document.getElementById('scrollProgress');
       canvas.width = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
     }
-
     function initParticles() {
       const count = Math.min(50, Math.floor(canvas.width / 25));
       particles = Array.from({ length: count }, () => ({
@@ -250,7 +240,6 @@ const scrollProgress = document.getElementById('scrollProgress');
         alpha: Math.random() * 0.4 + 0.15
       }));
     }
-
     function drawParticles() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       particles.forEach(p => {
@@ -266,7 +255,6 @@ const scrollProgress = document.getElementById('scrollProgress');
       ctx.globalAlpha = 1;
       requestAnimationFrame(drawParticles);
     }
-
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!prefersReducedMotion) {
       resizeCanvas();
