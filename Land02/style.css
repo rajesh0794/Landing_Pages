@@ -296,20 +296,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .logos-slide { display: flex; gap: 64px; width: max-content; animation: marquee 26s linear infinite; }
 .logo-item { font-size: 1.3rem; font-weight: 700; color: var(--text-muted); opacity: 0.55; white-space: nowrap; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-/* ==========================================================================
-   SECTION LAYOUT
-   ========================================================================== */
 .section { padding: 110px 0; position: relative; }
 .section-alt { background: var(--surface-alt); }
 .section-head { max-width: 640px; margin: 0 auto 64px; text-align: center; }
 .section-head .eyebrow { display: inline-flex; }
 .section-title { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 16px; }
 .section-desc { color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; }
-
-/* ==========================================================================
-   FEATURES
-   ========================================================================== */
 .grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .feature-card {
   padding: 32px; border-radius: var(--radius-md);
