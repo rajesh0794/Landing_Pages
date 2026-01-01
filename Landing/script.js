@@ -1,21 +1,14 @@
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
-
 function resize(){
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 }
-
 resize();
 window.addEventListener("resize",resize);
-
 let power=60;
-
 function draw(){
-
     ctx.clearRect(0,0,canvas.width,canvas.height);
-
-    // Background
     ctx.fillStyle="#20154a";
     ctx.fillRect(0,0,canvas.width,canvas.height);
 
