@@ -11,27 +11,18 @@ function draw(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.fillStyle="#20154a";
     ctx.fillRect(0,0,canvas.width,canvas.height);
-
-    // Stars
     ctx.fillStyle="white";
     for(let i=0;i<100;i++){
         ctx.fillRect(Math.random()*canvas.width,
                      Math.random()*canvas.height,
                      2,2);
     }
-
-    // Ground
     ctx.fillStyle="#1d6629";
     ctx.fillRect(0,canvas.height-70,canvas.width,70);
-
-    // Power Meter
     ctx.fillStyle="#444";
     ctx.fillRect(40,120,15,250);
-
     ctx.fillStyle="lime";
     ctx.fillRect(40,370-power*2.5,15,power*2.5);
-
-    // Bow
     ctx.beginPath();
     ctx.strokeStyle="#9b5cff";
     ctx.lineWidth=8;
