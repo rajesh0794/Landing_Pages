@@ -49,47 +49,36 @@ function draw(){
     ctx.fill();
     let tx=canvas.width-180;
     let ty=canvas.height-250;
-
     ctx.strokeStyle="#8B5A2B";
     ctx.lineWidth=5;
-
     ctx.beginPath();
     ctx.moveTo(tx,ty);
     ctx.lineTo(tx-20,canvas.height-70);
     ctx.moveTo(tx,ty);
     ctx.lineTo(tx+20,canvas.height-70);
     ctx.stroke();
-
-    // Target
     ctx.beginPath();
     ctx.arc(tx,ty,40,0,Math.PI*2);
     ctx.fillStyle="red";
     ctx.fill();
-
     ctx.beginPath();
     ctx.arc(tx,ty,28,0,Math.PI*2);
     ctx.fillStyle="white";
     ctx.fill();
-
     ctx.beginPath();
     ctx.arc(tx,ty,18,0,Math.PI*2);
     ctx.fillStyle="red";
     ctx.fill();
-
     ctx.beginPath();
     ctx.arc(tx,ty,8,0,Math.PI*2);
     ctx.fillStyle="white";
     ctx.fill();
-
-    // Title
     ctx.fillStyle="white";
     ctx.font="bold 38px Arial";
     ctx.fillText("Archery Challenge",40,60);
-
     ctx.fillStyle="#aaaaaa";
     ctx.font="20px Arial";
     ctx.fillText("Aim at the target and release to shoot",40,95);
-
     requestAnimationFrame(draw);
 }
 
