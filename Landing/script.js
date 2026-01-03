@@ -28,8 +28,6 @@ function draw(){
     ctx.lineWidth=8;
     ctx.arc(120,canvas.height-150,50,-1.2,1.2);
     ctx.stroke();
-
-    // String
     ctx.beginPath();
     ctx.moveTo(140,canvas.height-195);
     ctx.lineTo(90,canvas.height-150);
@@ -37,24 +35,18 @@ function draw(){
     ctx.strokeStyle="white";
     ctx.lineWidth=2;
     ctx.stroke();
-
-    // Arrow
     ctx.beginPath();
     ctx.moveTo(90,canvas.height-150);
     ctx.lineTo(170,canvas.height-150);
     ctx.strokeStyle="#FFD54F";
     ctx.lineWidth=4;
     ctx.stroke();
-
-    // Arrow Head
     ctx.beginPath();
     ctx.moveTo(170,canvas.height-150);
     ctx.lineTo(160,canvas.height-155);
     ctx.lineTo(160,canvas.height-145);
     ctx.fillStyle="white";
     ctx.fill();
-
-    // Target Stand
     let tx=canvas.width-180;
     let ty=canvas.height-250;
 
