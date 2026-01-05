@@ -1,6 +1,3 @@
-/* ==========================================================================
-   PULSE — Premium Landing Page Stylesheet
-   ========================================================================== */
 
 :root {
   --primary: #2563EB;
@@ -50,9 +47,7 @@
   --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 25px 60px rgba(0, 0, 0, 0.45);
 }
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 @media (prefers-reduced-motion: reduce) {
