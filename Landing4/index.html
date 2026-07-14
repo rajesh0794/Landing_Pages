@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rubik's Cube Preloader</title>
+
+<style>
+  :root {
+    --bg-wrap: #0b0b0f;
+    --label-color: #8a8a99;
+    --btn-bg: #1c1c24;
+    --btn-color: #e7e7e7;
+    --btn-border: #2a2a35;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050507;
+  }
+
+  .rc-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: var(--bg-wrap);
+    padding: 40px;
+    border-radius: 16px;
+  }
+
+  .rc-stage {
+    width: 280px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+ 
+
+  .rc-label {
+    color: var(--label-color);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .rc-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .rc-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+    background: var(--btn-bg);
+    color: var(--btn-color);
+    border: 1px solid var(--btn-border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .rc-btn:hover {
+    background: #24242e;
+  }
+</style>
+</head>
+<body>
+
+  <!--
+    Speed-rolling preloader using the ACTUAL Lottie animation
+    ("2x2 Modular Rubiks cube [Dark Mode]" by Ision Industries, via LottieFiles).
+
+    Setup:
+      1. On the LottieFiles page, click "Save animation" / the download button
+         and export as ".lottie" (or "Lottie JSON").
+      2. Drop the file next to this HTML file, e.g. ./rubiks-cube.lottie
+      3. Update the `data-src` attribute below (or the SRC constant in the script)
+         to point at that file.
+
+    Configure via data-* attributes on #rubiks-preloader, or by editing
+    the CONFIG object at the top of the script below.
+  -->
+  <div
+    id="rubiks-preloader"
+    class="rc-wrap"
+    data-src="https://lottie.host/042ed65b-1ead-489e-9187-595068bdcf59/YzIt122ukn.lottie"
+    data-speed="1"
+    data-loop="true"
+    data-autoplay="true"
+    data-show-controls="false"
+    data-label="Loading…"
+  >
+    <div class="rc-stage">
+      <canvas id="rc-canvas"></canvas>
+    </div>
+    <div class="rc-label" id="rc-label"></div>
+    <div class="rc-controls" id="rc-controls" style="display:none;">
+      <button class="rc-btn" id="rc-play">Play</button>
+      <button class="rc-btn" id="rc-pause">Pause</button>
+      <button class="rc-btn" id="rc-stop">Stop</button>
+    </div>
+  </div>
+
+  <!-- dotLottie web renderer (vanilla JS build, no framework needed) -->
+  <script type="module">
+    import { DotLottie } from "https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.40.0/+esm";
+
+    const root = document.getElementById('rubiks-preloader');
+
+    // ---- Config: read from data-* attributes (with sensible defaults) ----
+    const CONFIG = {
+      src: root.dataset.src || 'https://lottie.host/042ed65b-1ead-489e-9187-595068bdcf59/YzIt122ukn.lottie',
+      speed: parseFloat(root.dataset.speed) || 1,       // 1 = normal, 2 = 2x speed
+      loop: root.dataset.loop !== 'false',
+      autoplay: root.dataset.autoplay !== 'false',
+      showControls: root.dataset.showControls === 'true',
+      label: root.dataset.label || '',
+    };
+
+    const canvas = document.getElementById('rc-canvas');
+    const labelEl = document.getElementById('rc-label');
+    const controlsEl = document.getElementById('rc-controls');
+
+    labelEl.textContent = CONFIG.label;
+    labelEl.style.display = CONFIG.label ? 'block' : 'none';
+    controlsEl.style.display = CONFIG.showControls ? 'flex' : 'none';
+
+    // Match the 140x140 stage size at device pixel ratio for crisp rendering
+    const size = 280;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+
+    const dotLottie = new DotLottie({
+      canvas,
+      src: CONFIG.src,
+      loop: CONFIG.loop,
+      autoplay: CONFIG.autoplay,
+      speed: CONFIG.speed,
+    });
+
+    dotLottie.addEventListener('load', () => {
+      dotLottie.setSpeed(CONFIG.speed);
+    });
+    dotLottie.addEventListener('play', () => console.log('Animation started'));
+    dotLottie.addEventListener('complete', () => console.log('Animation completed'));
+
+    // Wire up optional controls
+    document.getElementById('rc-play').addEventListener('click', () => dotLottie.play());
+    document.getElementById('rc-pause').addEventListener('click', () => dotLottie.pause());
+    document.getElementById('rc-stop').addEventListener('click', () => dotLottie.stop());
+  </script>
+
+</body>
+</html>
