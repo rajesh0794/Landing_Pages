@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Organize Your Work. Achieve More Every Day.</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==============================================
+         VIEW: LANDING PAGE
+         ============================================== -->
+    <div id="view-landing" class="view-section active">
+        
+        <!-- SECTION 1: Sticky Navbar -->
+        <nav class="landing-nav">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <div class="logo">
+                        <i data-lucide="check-square" class="text-primary"></i>
+                        <span>TaskFlow</span>
+                    </div>
+                </div>
+                <div class="nav-center">
+                    <a href="#hero">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#productivity">Productivity</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="nav-right">
+                    <button id="themeToggleLanding" class="icon-btn theme-toggle" aria-label="Toggle Theme">
+                        <i data-lucide="moon" class="dark-icon"></i>
+                        <i data-lucide="sun" class="light-icon"></i>
+                    </button>
+                    <a href="#" class="btn-text btn-login" onclick="app.navigate('auth', 'login')">Login</a>
+                    <a href="#" class="btn-primary" onclick="app.navigate('auth', 'register')">Sign Up</a>
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-btn"><i data-lucide="menu"></i></button>
+                </div>
+            </div>
+            <!-- Mobile Drawer -->
+            <div class="mobile-drawer">
+                <a href="#hero">Home</a>
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#" onclick="app.navigate('auth', 'login')">Login</a>
+            </div>
+        </nav>
+
+        <!-- SECTION 2: Hero -->
+        <header id="hero" class="landing-hero">
+            <div class="hero-content">
+                <h1 class="hero-title reveal-up">Organize Your Work.<br>Achieve More Every Day.</h1>
+                <p class="hero-subtitle reveal-up delay-1">Plan your tasks, manage projects, track productivity, and stay focused with a beautiful productivity workspace.</p>
+                <div class="hero-buttons reveal-up delay-2">
+                    <button class="btn-primary btn-large magnetic" onclick="app.navigate('auth', 'register')">Get Started</button>
+                    <button class="btn-secondary btn-large magnetic">Live Demo</button>
+                </div>
+                <div class="hero-stats reveal-up delay-3">
+                    <div class="stat"><span class="fw-bold">25K+</span> Users</div>
+                    <div class="stat"><span class="fw-bold">1M+</span> Tasks</div>
+                    <div class="stat"><span class="fw-bold">4.9★</span> Rating</div>
+                </div>
+            </div>
+            <div class="hero-preview reveal-up delay-4 parallax">
+                <div class="glass-mockup">
+                    <div class="mockup-header">
+                        <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    </div>
+                    <div class="mockup-body">
+                        <!-- Abstract Dashboard UI -->
+                        <div class="mockup-sidebar"></div>
+                        <div class="mockup-main">
+                            <div class="mockup-cards">
+                                <div class="m-card shimmer"></div>
+                                <div class="m-card shimmer"></div>
+                                <div class="m-card shimmer"></div>
+                            </div>
+                            <div class="mockup-list">
+                                <div class="m-item shimmer"></div>
+                                <div class="m-item shimmer"></div>
+                                <div class="m-item shimmer"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SECTION 3: Trusted Companies -->
+        <section class="trusted-section">
+            <p class="trusted-text text-secondary text-sm">TRUSTED BY TEAMS AT</p>
+            <div class="trusted-logos">
+                <div class="t-logo"><i data-lucide="chrome"></i> Google</div>
+                <div class="t-logo"><i data-lucide="app-window"></i> Microsoft</div>
+                <div class="t-logo"><i data-lucide="github"></i> GitHub</div>
+                <div class="t-logo"><i data-lucide="headphones"></i> Spotify</div>
+                <div class="t-logo"><i data-lucide="pen-tool"></i> Adobe</div>
+                <div class="t-logo"><i data-lucide="shopping-cart"></i> Amazon</div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Features -->
+        <section id="features" class="features-section">
+            <div class="section-header">
+                <h2 class="section-title reveal-up">Everything you need to stay organized</h2>
+                <p class="section-subtitle reveal-up delay-1">Powerful features wrapped in a simple, intuitive interface.</p>
+            </div>
+            <div class="features-grid">
+                <!-- Feature Cards -->
+                <div class="feature-card reveal-up">
+                    <div class="f-icon bg-primary-light text-primary"><i data-lucide="check-square"></i></div>
+                    <h3>Smart Task Management</h3>
+                    <p>Organize, prioritize, and categorize tasks with ease.</p>
+                </div>
+                <div class="feature-card reveal-up delay-1">
+                    <div class="f-icon bg-warning-light text-warning"><i data-lucide="calendar"></i></div>
+                    <h3>Calendar Integration</h3>
+                    <p>View your tasks on a beautiful, interactive calendar.</p>
+                </div>
+                <div class="feature-card reveal-up delay-2">
+                    <div class="f-icon bg-success-light text-success"><i data-lucide="pie-chart"></i></div>
+                    <h3>Progress Analytics</h3>
+                    <p>Track your productivity and visualize your success.</p>
+                </div>
+                <div class="feature-card reveal-up">
+                    <div class="f-icon bg-danger-light text-danger"><i data-lucide="bell"></i></div>
+                    <h3>Real-time Notifications</h3>
+                    <p>Never miss a deadline with smart reminders.</p>
+                </div>
+                <div class="feature-card reveal-up delay-1">
+                    <div class="f-icon bg-primary-light text-primary"><i data-lucide="focus"></i></div>
+                    <h3>Focus Mode & Pomodoro</h3>
+                    <p>Built-in timers to keep you in the zone.</p>
+                </div>
+                <div class="feature-card reveal-up delay-2">
+                    <div class="f-icon bg-warning-light text-warning"><i data-lucide="cloud"></i></div>
+                    <h3>Cloud Sync (Mock)</h3>
+                    <p>Access your tasks from anywhere, anytime.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Productivity Showcase -->
+        <section id="productivity" class="showcase-section">
+            <div class="showcase-split">
+                <div class="showcase-img reveal-left">
+                    <div class="abstract-illustration">
+                        <!-- CSS Art / Placeholder for illustration -->
+                        <div class="circle-graphic"></div>
+                        <div class="floating-card c1"><i data-lucide="check"></i> Weekly Goals Met</div>
+                        <div class="floating-card c2"><i data-lucide="trending-up"></i> +12% Productivity</div>
+                    </div>
+                </div>
+                <div class="showcase-text reveal-right">
+                    <h2>Master your day, one task at a time.</h2>
+                    <ul class="benefit-list">
+                        <li><i data-lucide="check-circle-2" class="text-success"></i> Daily & Weekly Planning</li>
+                        <li><i data-lucide="check-circle-2" class="text-success"></i> Habit Tracking</li>
+                        <li><i data-lucide="check-circle-2" class="text-success"></i> Smart Reminders</li>
+                        <li><i data-lucide="check-circle-2" class="text-success"></i> Advanced Analytics</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: Statistics -->
+        <section class="stats-counter-section">
+            <div class="stat-box reveal-up">
+                <h3 class="counter">100K+</h3>
+                <p>Active Users</p>
+            </div>
+            <div class="stat-box reveal-up delay-1">
+                <h3 class="counter">10M+</h3>
+                <p>Completed Tasks</p>
+            </div>
+            <div class="stat-box reveal-up delay-2">
+                <h3 class="counter">98%</h3>
+                <p>Success Rate</p>
+            </div>
+        </section>
+
+        <!-- SECTION 8: Testimonials -->
+        <section id="testimonials" class="testimonials-section bg-secondary">
+            <div class="section-header">
+                <h2>Loved by thousands</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"TaskFlow completely changed how I manage my freelance projects. The UI is just stunning."</p>
+                    <div class="t-author">
+                        <div class="t-avatar bg-primary">S</div>
+                        <div>
+                            <h4>Sarah Jenkins</h4>
+                            <span>Product Designer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The best Apple Reminders alternative I've used. Fast, sleek, and has everything I need."</p>
+                    <div class="t-author">
+                        <div class="t-avatar bg-success">M</div>
+                        <div>
+                            <h4>Michael Chen</h4>
+                            <span>Software Engineer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"I love the analytics and focus mode. It keeps me on track every single day."</p>
+                    <div class="t-author">
+                        <div class="t-avatar bg-warning">E</div>
+                        <div>
+                            <h4>Emma Davis</h4>
+                            <span>Marketing Manager</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9: Pricing -->
+        <section id="pricing" class="pricing-section">
+            <div class="section-header">
+                <h2>Simple, transparent pricing</h2>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">$0<span>/mo</span></div>
+                    <ul>
+                        <li><i data-lucide="check"></i> Up to 100 Tasks</li>
+                        <li><i data-lucide="check"></i> Basic Lists</li>
+                        <li><i data-lucide="check"></i> Local Storage</li>
+                    </ul>
+                    <button class="btn-outline-primary w-full">Start Free</button>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3>Pro ⭐</h3>
+                    <div class="price">$5<span>/mo</span></div>
+                    <ul>
+                        <li><i data-lucide="check"></i> Unlimited Tasks</li>
+                        <li><i data-lucide="check"></i> Advanced Analytics</li>
+                        <li><i data-lucide="check"></i> Cloud Sync</li>
+                        <li><i data-lucide="check"></i> Pomodoro Timer</li>
+                    </ul>
+                    <button class="btn-primary w-full">Get Pro</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">$15<span>/mo</span></div>
+                    <ul>
+                        <li><i data-lucide="check"></i> Everything in Pro</li>
+                        <li><i data-lucide="check"></i> Team Collaboration</li>
+                        <li><i data-lucide="check"></i> Admin Dashboard</li>
+                    </ul>
+                    <button class="btn-outline-primary w-full">Contact Sales</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 10: FAQ -->
+        <section id="faq" class="faq-section">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">Is TaskFlow really free? <i data-lucide="chevron-down"></i></div>
+                    <div class="faq-answer">Yes! The Starter plan is 100% free forever and includes all the core features you need to stay organized.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Does it work offline? <i data-lucide="chevron-down"></i></div>
+                    <div class="faq-answer">Absolutely. Our Local Storage architecture ensures your data is accessible even without an internet connection.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I use Dark Mode? <i data-lucide="chevron-down"></i></div>
+                    <div class="faq-answer">Yes, we have a meticulously crafted Dark Mode that is easy on the eyes and looks incredibly premium.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 11: CTA -->
+        <section class="cta-section">
+            <div class="cta-content glass-panel">
+                <h2>Start Organizing Your Life Today.</h2>
+                <p>Join thousands of users who have transformed their productivity.</p>
+                <button class="btn-primary btn-large" onclick="app.navigate('auth', 'register')">Create Free Account</button>
+            </div>
+        </section>
+
+        <!-- SECTION 12: Footer -->
+        <footer class="landing-footer">
+            <div class="footer-grid">
+                <div class="f-brand">
+                    <div class="logo"><i data-lucide="check-square"></i> TaskFlow</div>
+                    <p class="text-sm text-secondary mt-2">Elevating productivity with elegant design.</p>
+                </div>
+                <div class="f-links">
+                    <h4>Product</h4>
+                    <a href="#">Features</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Changelog</a>
+                </div>
+                <div class="f-links">
+                    <h4>Resources</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Community</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="f-links">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TaskFlow Inc. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- ==============================================
+         VIEW: AUTHENTICATION
+         ============================================== -->
+    <div id="view-auth" class="view-section">
+        <div class="auth-container">
+            <button class="back-btn icon-btn" onclick="app.navigate('landing')"><i data-lucide="arrow-left"></i></button>
+            <div class="auth-card glass-panel">
+                <div class="auth-header text-center">
+                    <div class="logo-center mb-4"><i data-lucide="check-square" class="text-primary size-8"></i></div>
+                    <h2 id="authTitle">Welcome Back</h2>
+                    <p id="authSubtitle" class="text-secondary">Enter your details to access your dashboard.</p>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <div class="flex-between">
+                            <label>Password</label>
+                            <a href="#" class="text-sm text-primary" onclick="app.switchAuthView('forgot')">Forgot?</a>
+                        </div>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+                    <button type="submit" class="btn-primary w-full btn-large">Sign In</button>
+                    <p class="text-center mt-4 text-sm">Don't have an account? <a href="#" class="text-primary fw-600" onclick="app.switchAuthView('register')">Sign Up</a></p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form hidden">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="regName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="regEmail" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="regPassword" placeholder="Create a strong password" required>
+                        <div class="password-strength">
+                            <div class="strength-bar" id="strengthBar"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary w-full btn-large">Create Account</button>
+                    <p class="text-center mt-4 text-sm">Already have an account? <a href="#" class="text-primary fw-600" onclick="app.switchAuthView('login')">Log In</a></p>
+                </form>
+
+                <!-- Forgot Password -->
+                <form id="forgotForm" class="auth-form hidden">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="forgotEmail" placeholder="name@example.com" required>
+                    </div>
+                    <button type="submit" class="btn-primary w-full btn-large">Reset Password</button>
+                    <p class="text-center mt-4 text-sm"><a href="#" class="text-primary fw-600" onclick="app.switchAuthView('login')">Back to Login</a></p>
+                </form>
+
+                <div class="auth-divider"><span>OR</span></div>
+                <div class="social-logins">
+                    <button class="btn-outline w-full mb-2"><i data-lucide="github"></i> Continue with GitHub</button>
+                    <button class="btn-outline w-full"><i data-lucide="chrome"></i> Continue with Google</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==============================================
+         VIEW: DASHBOARD (MAIN APP)
+         ============================================== -->
+    <div id="view-app" class="view-section app-layout">
+        
+        <!-- App Sidebar -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="check-square" class="text-primary"></i>
+                    <span>TaskFlow</span>
+                </div>
+                <button id="toggleSidebar" class="icon-btn mobile-only"><i data-lucide="x"></i></button>
+            </div>
+            
+            <div class="sidebar-scroll">
+                <div class="nav-section">
+                    <div class="nav-title">Menu</div>
+                    <a href="#" class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                    <a href="#" class="nav-item" data-filter="today"><i data-lucide="calendar"></i> Today <span class="badge" id="badgeToday">0</span></a>
+                    <a href="#" class="nav-item" data-filter="upcoming"><i data-lucide="calendar-days"></i> Upcoming</a>
+                    <a href="#" class="nav-item" data-filter="important"><i data-lucide="star"></i> Important</a>
+                    <a href="#" class="nav-item" data-filter="completed"><i data-lucide="check-circle"></i> Completed</a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-title flex-between">Categories <button class="icon-btn-small" onclick="app.addCategory()"><i data-lucide="plus"></i></button></div>
+                    <div id="sidebarCategories">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item" data-view="settings"><i data-lucide="settings"></i> Settings</a>
+                <a href="#" class="nav-item text-danger" onclick="app.logout()"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- App Main Content -->
+        <main class="app-main">
+            <!-- App Topbar -->
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="mobileMenuToggle" class="icon-btn"><i data-lucide="menu"></i></button>
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="appSearch" placeholder="Search tasks, categories...">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="btn-primary rounded-pill btn-quick-add" onclick="app.openTaskModal()"><i data-lucide="plus"></i> <span class="desktop-only">Add Task</span></button>
+                    <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i></button>
+                    <button id="themeToggleApp" class="icon-btn" aria-label="Toggle Theme">
+                        <i data-lucide="moon" class="dark-icon"></i>
+                        <i data-lucide="sun" class="light-icon"></i>
+                    </button>
+                    <div class="user-profile" onclick="app.switchAppView('profile')">
+                        <div class="avatar" id="userAvatar">U</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Views Container -->
+            <div id="app-content-area" class="app-content">
+                
+                <!-- Dashboard Home View -->
+                <div id="app-view-dashboard" class="inner-view active">
+                    <div class="greeting-section">
+                        <div>
+                            <h1 id="greetingText">Good Morning 👋</h1>
+                            <p class="text-secondary" id="currentDate">Monday, October 12</p>
+                        </div>
+                        <div class="quote-card glass-panel">
+                            <p class="quote-text text-sm italic">"The secret of getting ahead is getting started."</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Action / Stats Cards -->
+                    <div class="quick-stats-grid">
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon bg-primary-light text-primary"><i data-lucide="list-todo"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-val" id="statPending">0</span>
+                                <span class="stat-label">Pending</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon bg-success-light text-success"><i data-lucide="check-circle-2"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-val" id="statCompleted">0</span>
+                                <span class="stat-label">Completed</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon bg-danger-light text-danger"><i data-lucide="alert-circle"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-val" id="statOverdue">0</span>
+                                <span class="stat-label">Overdue</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon bg-warning-light text-warning"><i data-lucide="flame"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-val" id="statStreak">0</span>
+                                <span class="stat-label">Day Streak</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-split">
+                        <!-- Task List -->
+                        <div class="task-section glass-panel">
+                            <div class="section-header flex-between mb-4">
+                                <h2 class="view-title" id="currentViewTitle">Recent Tasks</h2>
+                                <div class="filter-controls">
+                                    <select id="sortSelect" class="input-select-small">
+                                        <option value="newest">Newest First</option>
+                                        <option value="priority">Priority</option>
+                                        <option value="dueDate">Due Date</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="taskList" class="task-list">
+                                <!-- Tasks render here -->
+                            </div>
+                        </div>
+
+                        <!-- Analytics Sidebar -->
+                        <div class="analytics-sidebar">
+                            <div class="analytics-card glass-panel mb-4 text-center">
+                                <h3>Today's Progress</h3>
+                                <div class="circular-progress-container mt-4">
+                                    <svg class="circular-chart" viewBox="0 0 36 36">
+                                        <path class="circle-bg"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path id="progressArc" class="circle text-primary"
+                                            stroke-dasharray="0, 100"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    </svg>
+                                    <div class="progress-text">
+                                        <span id="progressPercent">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Pomodoro Widget -->
+                            <div class="pomodoro-widget glass-panel text-center">
+                                <h3>Focus Timer</h3>
+                                <div id="pomodoroTimer" class="timer-display text-2xl fw-bold my-2">25:00</div>
+                                <div class="flex-center gap-2">
+                                    <button class="btn-primary btn-sm" id="btnPomoStart">Start</button>
+                                    <button class="btn-outline btn-sm" id="btnPomoReset">Reset</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div id="app-view-settings" class="inner-view hidden">
+                    <div class="glass-panel max-w-3xl mx-auto p-6">
+                        <h2>Settings</h2>
+                        <div class="settings-group mt-6">
+                            <h3>Appearance</h3>
+                            <div class="form-group flex-between mt-4">
+                                <span>Dark Mode</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="settingDarkMode">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="settings-group mt-6">
+                            <h3>Data Management</h3>
+                            <div class="flex gap-4 mt-4">
+                                <button class="btn-outline" onclick="app.exportData()"><i data-lucide="download"></i> Export Data</button>
+                                <button class="btn-outline text-danger border-danger" onclick="app.clearAllData()"><i data-lucide="trash-2"></i> Clear All Data</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile View -->
+                <div id="app-view-profile" class="inner-view hidden">
+                    <div class="glass-panel max-w-2xl mx-auto p-8 text-center">
+                        <div class="avatar-large mx-auto mb-4" id="profileAvatar">U</div>
+                        <h2 id="profileName">User Name</h2>
+                        <p class="text-secondary" id="profileEmail">user@example.com</p>
+                        
+                        <div class="stats-grid mt-8">
+                            <div class="stat-box-small">
+                                <div class="val text-primary text-xl fw-bold" id="profTotal">0</div>
+                                <div class="lbl text-sm">Total Tasks</div>
+                            </div>
+                            <div class="stat-box-small">
+                                <div class="val text-success text-xl fw-bold" id="profDone">0</div>
+                                <div class="lbl text-sm">Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ==============================================
+         MODALS & OVERLAYS
+         ============================================== -->
+    
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header flex-between mb-4">
+                <h3 id="taskModalTitle">Create Task</h3>
+                <button class="icon-btn" onclick="app.closeTaskModal()"><i data-lucide="x"></i></button>
+            </div>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <div class="form-group">
+                    <input type="text" id="taskTitle" class="input-large text-xl fw-600 border-none px-0" placeholder="Task Title..." required>
+                </div>
+                <div class="form-group">
+                    <textarea id="taskDesc" placeholder="Description (optional)..." class="resize-none" rows="3"></textarea>
+                </div>
+                
+                <div class="task-options-grid grid-cols-2 gap-4 mt-4">
+                    <div class="form-group">
+                        <label class="text-sm text-secondary"><i data-lucide="calendar" class="inline-icon size-4"></i> Due Date</label>
+                        <input type="date" id="taskDate">
+                    </div>
+                    <div class="form-group">
+                        <label class="text-sm text-secondary"><i data-lucide="flag" class="inline-icon size-4"></i> Priority</label>
+                        <select id="taskPriority">
+                            <option value="none">None</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="text-sm text-secondary"><i data-lucide="tag" class="inline-icon size-4"></i> Category</label>
+                        <select id="taskCategoryModal">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer flex-end gap-2 mt-6">
+                    <button type="button" class="btn-outline" onclick="app.closeTaskModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian — Motion Design Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Signature element: a timecode scrubber that trails the cursor -->
+  <div class="scrubber" id="scrubber" aria-hidden="true">
+    <span class="scrubber-dot"></span>
+    <span class="scrubber-time" id="scrubberTime">00:00:00:00</span>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo">MERIDIAN</a>
+      <nav class="nav-links">
+        <a href="#work">Reel</a>
+        <a href="#process">Process</a>
+        <a href="#capabilities">Capabilities</a>
+      </nav>
+      <a href="#cta" class="nav-cta">Start a project</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-blob" id="blob" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow mono">REEL 004 — EST. 2019 — HYDERABAD / REMOTE</p>
+        <h1 class="hero-title" id="heroTitle" aria-label="We put your story in motion">
+          <span class="line"><span class="word">We</span> <span class="word">put</span> <span class="word">your</span></span>
+          <span class="line"><span class="word">story</span> <span class="word accent">in</span></span>
+          <span class="line"><span class="word">motion.</span></span>
+        </h1>
+        <div class="hero-sub">
+          <p>A small studio of directors, animators and sound designers who make brands move —
+            literally. From a single scroll-triggered logo sting to a full campaign, frame by frame.</p>
+          <div class="hero-actions">
+            <a href="#cta" class="btn btn-primary">Book a call</a>
+            <a href="#work" class="btn btn-ghost">See the reel ↓</a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue mono">SCROLL <span class="scroll-line"></span></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee-section">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Frame-accurate</span><span>·</span>
+          <span>Sound-designed</span><span>·</span>
+          <span>Directed, not templated</span><span>·</span>
+          <span>Shipped on deadline</span><span>·</span>
+          <span>Frame-accurate</span><span>·</span>
+          <span>Sound-designed</span><span>·</span>
+          <span>Directed, not templated</span><span>·</span>
+          <span>Shipped on deadline</span><span>·</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="work" id="work">
+      <div class="section-head">
+        <p class="eyebrow mono">SELECTED WORK</p>
+        <h2>Four cuts from the reel.</h2>
+      </div>
+      <div class="work-grid">
+        <article class="work-card reveal">
+          <div class="work-media" style="--tint:#D4FF3D;">
+            <span class="work-play">▶</span>
+          </div>
+          <div class="work-meta">
+            <h3>Kite Audio — Launch film</h3>
+            <p class="mono">DIR + ANIM · 01:45</p>
+          </div>
+        </article>
+        <article class="work-card reveal">
+          <div class="work-media" style="--tint:#FF6B4A;">
+            <span class="work-play">▶</span>
+          </div>
+          <div class="work-meta">
+            <h3>Northline Rail — Wayfinding</h3>
+            <p class="mono">MOTION SYSTEM · 00:52</p>
+          </div>
+        </article>
+        <article class="work-card reveal">
+          <div class="work-media" style="--tint:#9C8CFF;">
+            <span class="work-play">▶</span>
+          </div>
+          <div class="work-meta">
+            <h3>Foundry Coffee — App onboarding</h3>
+            <p class="mono">UI ANIMATION · 00:38</p>
+          </div>
+        </article>
+        <article class="work-card reveal">
+          <div class="work-media" style="--tint:#4AD9FF;">
+            <span class="work-play">▶</span>
+          </div>
+          <div class="work-meta">
+            <h3>Season — Brand identity sting</h3>
+            <p class="mono">LOGO ANIMATION · 00:08</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROCESS (timecode = literal timeline of a project) -->
+    <section class="process" id="process">
+      <div class="section-head">
+        <p class="eyebrow mono">HOW A PROJECT RUNS</p>
+        <h2>One timeline, no surprises.</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-track"></div>
+        <div class="tl-item reveal">
+          <span class="tl-time mono">00:00</span>
+          <div class="tl-body">
+            <h3>Brief &amp; reference</h3>
+            <p>We ask what the piece needs to do before we ask what it should look like.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-time mono">00:12</span>
+          <div class="tl-body">
+            <h3>Boards &amp; animatic</h3>
+            <p>Rough timing first, so pacing is approved before a single frame is polished.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-time mono">00:28</span>
+          <div class="tl-body">
+            <h3>Full animation pass</h3>
+            <p>Motion, color and sound design come in together, not bolted on at the end.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-time mono">00:45</span>
+          <div class="tl-body">
+            <h3>Delivery &amp; handoff</h3>
+            <p>Every export format you need, plus the source files, no locked assets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="capabilities" id="capabilities">
+      <div class="section-head">
+        <p class="eyebrow mono">CAPABILITIES</p>
+        <h2>What we actually make.</h2>
+      </div>
+      <div class="cap-list">
+        <div class="cap-row reveal">
+          <h3>Brand &amp; identity motion</h3>
+          <p>Logo stings, sound marks, the 3 seconds people remember you by.</p>
+        </div>
+        <div class="cap-row reveal">
+          <h3>Product &amp; UI animation</h3>
+          <p>Onboarding, micro-interactions, the motion your design system is missing.</p>
+        </div>
+        <div class="cap-row reveal">
+          <h3>Campaign &amp; launch film</h3>
+          <p>30 to 90 second films for launches, funding rounds, and keynote openers.</p>
+        </div>
+        <div class="cap-row reveal">
+          <h3>Sound design</h3>
+          <p>Because motion without sound is half a piece of work.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="cta">
+      <h2>Got a story that needs<br>to move?</h2>
+      <a href="mailto:hello@meridianmotion.studio" class="btn btn-primary btn-large">hello@meridianmotion.studio</a>
+      <p class="mono cta-note">Usually reply within one business day.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span class="mono">© 2026 MERIDIAN MOTION STUDIO</span>
+    <span class="mono">HYDERABAD · REMOTE-FIRST</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

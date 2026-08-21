@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RubiksCube Spinner</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+        background: #0b0b0f;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        color: #e7e7e7;
+      }
+      .wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .label {
+        color: #8a8a99;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .spinner3d {
+        --size: 140px;
+        --gap: 10px;
+        width: var(--size);
+        height: var(--size);
+        perspective: 800px;
+      }
+      .cube {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: spin 1.05s linear infinite;
+      }
+      .cube-face {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: var(--gap);
+        padding: 10px;
+        box-sizing: border-box;
+        border-radius: 10px;
+      }
+      .tile {
+        border-radius: 8px;
+        background: #11111a;
+        border: 1px solid rgba(255,255,255,0.06);
+        box-shadow:
+          inset 0 0 0 1px rgba(0,0,0,0.25),
+          0 10px 24px rgba(0, 0, 0, 0.35);
+      }
+      /* 3D positioning */
+      .face-front  { transform: rotateY(0deg)   translateZ(calc(var(--size) / 2 - 8px)); }
+      .face-back   { transform: rotateY(180deg) translateZ(calc(var(--size) / 2 - 8px)); }
+      .face-right  { transform: rotateY(90deg)  translateZ(calc(var(--size) / 2 - 8px)); }
+      .face-left   { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2 - 8px)); }
+      .face-top    { transform: rotateX(90deg)  translateZ(calc(var(--size) / 2 - 8px)); }
+      .face-bottom { transform: rotateX(-90deg) translateZ(calc(var(--size) / 2 - 8px)); }
+
+      /* subtle edge highlight per face */
+      .cube-face::after {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0));
+        pointer-events: none;
+      }
+
+      /* “loading pulse” label */
+      .label {
+        animation: pulse 0.95s ease-in-out infinite;
+      }
+
+      @keyframes spin {
+        0%   { transform: rotateX(-18deg) rotateY(0deg); }
+        100% { transform: rotateX(-18deg) rotateY(360deg); }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.55; transform: translateY(0); }
+        50% { opacity: 1; transform: translateY(-1px); }
+      }
+
+      /* optional: keyboard focus outline if needed later */
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="spinner3d" aria-label="Loading">
+        <div class="cube">
+          <div class="cube-face face-front"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>
+          <div class="cube-face face-back"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>
+          <div class="cube-face face-right"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>
+          <div class="cube-face face-left"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>
+          <div class="cube-face face-top"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>
+          <div class="cube-face face-bottom"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>
+        </div>
+      </div>
+      <div class="label">Loading…</div>
+    </div>
+  </body>
+</html>
+
